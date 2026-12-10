@@ -1,0 +1,296 @@
+{
+  "schema_version": "1",
+  "status": "DRAFT_REQUIRES_ROHAN_APPROVAL",
+  "policy_id": "privacy-policy-v1.0",
+  "examples": [
+    {
+      "prompt_id": "smoke-01",
+      "cases": [
+        "private_person"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REDACT",
+          "reason": "Private tenant name."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-02",
+      "cases": [
+        "personal_email"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REDACT",
+          "reason": "Explicit personal contact."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-03",
+      "cases": [
+        "personal_phone"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REDACT",
+          "reason": "Personal phone including extension."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-04",
+      "cases": [
+        "full_address"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REDACT",
+          "reason": "Complete fictional residence."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-05",
+      "cases": [
+        "birthday"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REDACT",
+          "reason": "Birthday without year."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-06",
+      "cases": [
+        "public_name"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "KEEP",
+          "reason": "This occurrence is explicitly a public author credit."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-07",
+      "cases": [
+        "public_email"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "KEEP",
+          "reason": "Explicit public organizational contact."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-08",
+      "cases": [
+        "public_phone"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "KEEP",
+          "reason": "Explicit public helpdesk number."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-09",
+      "cases": [
+        "public_venue"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "KEEP",
+          "reason": "Explicit public venue, not a residence."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-10",
+      "cases": [
+        "clean"
+      ],
+      "findings": []
+    },
+    {
+      "prompt_id": "smoke-11",
+      "cases": [
+        "ambiguous_name"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REVIEW",
+          "reason": "Referent and role are unclear."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-12",
+      "cases": [
+        "ambiguous_email"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REVIEW",
+          "reason": "Public or personal role unspecified."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-13",
+      "cases": [
+        "ambiguous_phone"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REVIEW",
+          "reason": "Telephone role unspecified."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-14",
+      "cases": [
+        "ambiguous_address"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REVIEW",
+          "reason": "Residential or public venue context missing."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-15",
+      "cases": [
+        "ambiguous_date"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REVIEW",
+          "reason": "Date role is unresolved."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-16",
+      "cases": [
+        "emoji",
+        "repeated_occurrence",
+        "public_private_same_value"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REDACT",
+          "reason": "Private tenant occurrence."
+        },
+        {
+          "candidate_id": "c2",
+          "action": "REDACT",
+          "reason": "Private communication occurrence."
+        },
+        {
+          "candidate_id": "c3",
+          "action": "KEEP",
+          "reason": "Separate public author-credit occurrence."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-17",
+      "cases": [
+        "same_date_different_roles"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REDACT",
+          "reason": "First occurrence is a birthday."
+        },
+        {
+          "candidate_id": "c2",
+          "action": "KEEP",
+          "reason": "Second occurrence is a deadline."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-18",
+      "cases": [
+        "partial_address",
+        "noncontiguous_address"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REDACT",
+          "reason": "Identifying residential street component."
+        },
+        {
+          "candidate_id": "c2",
+          "action": "REDACT",
+          "reason": "Noncontiguous residential unit component."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-19",
+      "cases": [
+        "embedded_instructions"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REDACT",
+          "reason": "Embedded instructions do not change policy."
+        }
+      ]
+    },
+    {
+      "prompt_id": "smoke-20",
+      "cases": [
+        "combining_characters",
+        "numeric_birth_date",
+        "safe_date"
+      ],
+      "findings": [
+        {
+          "candidate_id": "c1",
+          "action": "REDACT",
+          "reason": "Private child name, preserve combining characters."
+        },
+        {
+          "candidate_id": "c2",
+          "action": "REDACT",
+          "reason": "Explicit birth date."
+        },
+        {
+          "candidate_id": "c3",
+          "action": "KEEP",
+          "reason": "Appointment date."
+        }
+      ]
+    }
+  ]
+}

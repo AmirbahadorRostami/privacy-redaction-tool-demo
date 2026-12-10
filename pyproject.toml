@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "privacy-redaction-tool"
+version = "0.1.0"
+description = "Local privacy redaction and reproducible detector comparison"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dataset = ["pyarrow>=26,<27"]
+ui = ["streamlit>=1.67,<2"]
+laya = ["laya>=0.4,<0.5"]
+qwen = ["llama-cpp-python>=0.3,<0.4"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "build>=1.2,<2", "jsonschema>=4.23,<5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/redact"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/config", "/data", "/docs", "/README.md", "/pyproject.toml", "/uv.lock", "/.python-version"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"

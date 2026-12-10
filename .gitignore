@@ -1,0 +1,70 @@
+# macOS and editor files
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+~$*
+
+# Isolated agent working copies
+.worktrees/
+worktrees/
+
+# Python environments, caches, packaging, and test reports
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+junit.xml
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Secrets and machine-specific settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+.streamlit/secrets.toml
+/config/local.*
+
+# Downloaded model weights and generated checkpoints
+/models/
+/model-assets/
+/checkpoints/
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+/huggingface/
+/.cache/
+
+# Unreviewed source data, private inputs, and local research outputs
+/data/raw/
+/data/private/
+/data/local/
+/data/training/local/
+/research/local/
+/logs/
+*.log
+/tmp/
+
+# Local run output; curated synthetic evidence may be committed under archive
+/runs/*
+!/runs/README.md
+!/runs/.gitkeep
+!/runs/archive/
